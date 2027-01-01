@@ -69,6 +69,39 @@ const saveOnboarding = async (req, res) => {
     }
 };
 
+const getOnboardingProfile = async (req, res) => {
+
+    try {
+
+        // Only return the profile that belongs to the logged-in user.
+        const profile = await OnboardingProfile.findOne({
+            userId: req.user._id
+        });
+
+        if (!profile) {
+            return res.status(404).json({
+                success: false,
+                message: "Onboarding profile not found."
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            profile
+        });
+
+    } catch (error) {
+
+        console.error("Get Onboarding Profile Error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Internal Server Error."
+        });
+    }
+};
+
 module.exports = {
-    saveOnboarding
+    saveOnboarding,
+    getOnboardingProfile
 };

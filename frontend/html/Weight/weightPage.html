@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaFitX - Weight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/frontend/css/weightPage.css">
+    <link rel="stylesheet" href="/frontend/css/dark-theme.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <a class="logo" href="/frontend/html/dashboard.html">
+                <img src="/frontend/img/RaFitX_Logo.png" alt="RaFitX" width="46" height="46">
+                <div class="logo-text">RaFitX</div>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="/frontend/html/dashboard.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                        <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                        <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="/frontend/html/Workout/workoutPage.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 7v10" />
+                        <path d="M18 7v10" />
+                        <path d="M3 9v6" />
+                        <path d="M21 9v6" />
+                        <path d="M6 12h12" />
+                    </svg>
+                    Workouts
+                </a>
+                <a href="/frontend/html/Weight/weightPage.html" class="active" aria-current="page">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="5" r="3" />
+                        <path
+                            d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.5 8Z" />
+                    </svg>
+                    Weight
+                </a>
+                <a href="/frontend/html/ProgressPhotos/progressPhotosPage.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 22H4a2 2 0 0 1-2-2V6" />
+                        <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" />
+                        <circle cx="12" cy="8" r="2" />
+                        <rect width="16" height="16" x="6" y="2" rx="2" />
+                    </svg>
+                    Progress Photos
+                </a>
+            </nav>
+           
+        </aside>
+
+        <main class="main">
+
+            <div class="header-row">
+                <div>
+                    <div class="page-title">Weight</div>
+                    <div class="page-sub">Track your body weight and follow your progress over time.</div>
+                </div>
+                <button type="button" id="refreshWeightBtn" class="ghost-btn">Refresh</button>
+            </div>
+
+            <div id="weightMessage" class="weight-message" role="status" aria-live="polite" hidden></div>
+
+            <!-- Overview -->
+            <section class="overview-grid" aria-label="Weight overview">
+                <div class="panel weight-stat">
+                    <div class="weight-stat-label">Current Weight</div>
+                    <div class="weight-stat-value" id="currentWeightValue">&mdash;</div>
+                    <div class="weight-stat-sub" id="currentWeightSub">No entries yet</div>
+                </div>
+                <div class="panel weight-stat">
+                    <div class="weight-stat-label">Previous Weight</div>
+                    <div class="weight-stat-value" id="previousWeightValue">&mdash;</div>
+                    <div class="weight-stat-sub" id="previousWeightSub">No previous entry</div>
+                </div>
+                <div class="panel weight-stat">
+                    <div class="weight-stat-label">Total Weight Change</div>
+                    <div class="weight-stat-value" id="totalChangeValue">&mdash;</div>
+                    <div class="weight-stat-sub" id="totalChangeSub">Needs two entries</div>
+                </div>
+                <div class="panel weight-stat">
+                    <div class="weight-stat-label">Latest Entry Date</div>
+                    <div class="weight-stat-value weight-stat-date" id="latestDateValue">&mdash;</div>
+                    <div class="weight-stat-sub" id="latestDateSub">No entries yet</div>
+                </div>
+            </section>
+
+            <!-- Chart + Goal -->
+            <section class="weight-main-grid">
+                <div class="panel chart-panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Weight Progress</h2>
+                            <p id="chartSummary">Weight over time in kilograms</p>
+                        </div>
+                    </div>
+                    <div id="chartEmpty" class="weight-state" hidden>
+                        Add your first weight entry to see your progress chart.
+                    </div>
+                    <div id="chartWrap" class="weight-chart-scroll">
+                        <div id="weightChart" class="weight-chart" role="img"
+                            aria-label="Weight progress chart"></div>
+                    </div>
+                </div>
+
+                <div class="panel goal-panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Goal Weight</h2>
+                            <p>Based on your onboarding profile</p>
+                        </div>
+                    </div>
+
+                    <div id="goalUnavailable" class="weight-state" hidden>
+                        Goal weight is unavailable. Complete onboarding to set a goal weight.
+                    </div>
+
+                    <div id="goalContent" hidden>
+                        <div class="goal-row">
+                            <span>Current weight</span>
+                            <strong id="goalCurrentValue">&mdash;</strong>
+                        </div>
+                        <div class="goal-row">
+                            <span>Goal weight</span>
+                            <strong id="goalWeightValue">&mdash;</strong>
+                        </div>
+                        <div class="goal-row">
+                            <span id="goalRemainingLabel">Remaining</span>
+                            <strong id="goalRemainingValue">&mdash;</strong>
+                        </div>
+
+                        <div id="goalProgressWrap" class="goal-progress" hidden>
+                            <div class="goal-progress-track" aria-hidden="true">
+                                <div id="goalProgressBar" class="goal-progress-bar"></div>
+                            </div>
+                            <div class="goal-progress-meta">
+                                <span id="goalProgressText">0%</span>
+                                <span id="goalProgressNote"></span>
+                            </div>
+                        </div>
+
+                        <p id="goalNote" class="goal-note"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add / Edit Entry -->
+            <section class="panel form-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="formTitle">Add Weight Entry</h2>
+                        <p>Enter your body weight in kilograms and the date you measured it.</p>
+                    </div>
+                </div>
+
+                <form id="weightForm" class="weight-form" novalidate>
+                    <div class="form-field">
+                        <label for="weightInput">Weight (kg)</label>
+                        <input id="weightInput" name="weightKg" type="number" min="30" max="300" step="0.1"
+                            inputmode="decimal" placeholder="e.g. 72.5" autocomplete="off" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="dateInput">Date of measurement</label>
+                        <input id="dateInput" name="recordedAt" type="date" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitWeightBtn" class="btn-primary">Add Entry</button>
+                        <button type="button" id="cancelEditBtn" class="ghost-btn" hidden>Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- History -->
+            <section class="panel history-panel">
+                <div class="history-panel-head">
+                    <div>
+                        <h2>Weight History</h2>
+                        <p id="historyCount">Loading entries...</p>
+                    </div>
+                </div>
+
+                <div id="historyLoading" class="weight-state">Loading weight entries...</div>
+
+                <div id="historyError" class="weight-state error-state" hidden>
+                    <p id="historyErrorText">Could not load weight history.</p>
+                    <button type="button" id="retryHistoryBtn" class="ghost-btn">Try again</button>
+                </div>
+
+                <div id="historyEmpty" class="weight-state" hidden>
+                    No weight entries yet. Add your first entry above to get started.
+                </div>
+
+                <div id="historyList" class="entry-list"></div>
+            </section>
+
+            <template id="historyTemplate">
+                <article class="entry-card">
+                    <div class="entry-info">
+                        <div class="entry-weight"></div>
+                        <div class="entry-date"></div>
+                    </div>
+                    <div class="entry-actions">
+                        <button type="button" class="ghost-btn entry-edit-btn">Edit</button>
+                        <button type="button" class="delete-btn entry-delete-btn">Delete</button>
+                    </div>
+                </article>
+            </template>
+
+        </main>
+    </div>
+
+    <script src="/frontend/js/weightTracking.js"></script>
+
+</body>
+
+</html>

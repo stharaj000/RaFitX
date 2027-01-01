@@ -3,11 +3,20 @@ const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const cors = require("cors");
 
+// Load environment variables before route modules (Cloudinary reads them on load).
+dotenv.config();
+
 const authRoutes = require("./routes/authRoutes")
 
 const onboardingRoutes = require("./routes/onboardingRoutes");
 
-dotenv.config();
+const workoutRoutes = require("./routes/workoutRoutes");
+
+const weightRoutes = require("./routes/weightRoutes");
+
+const photoRoutes = require("./routes/photoRoutes");
+
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 connectDB();
 
@@ -31,6 +40,14 @@ app.use(
     "/api/onboarding",
     onboardingRoutes
 );
+
+app.use("/api/workouts", workoutRoutes);
+
+app.use("/api/weights", weightRoutes);
+
+app.use("/api/photos", photoRoutes);
+
+app.use("/api/dashboard", dashboardRoutes);
 
 
 app.get("/", (req, res) => {

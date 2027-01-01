@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaFitX - Log Workout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/frontend/css/workoutForm.css">
+    <link rel="stylesheet" href="/frontend/css/dark-theme.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <a class="back-link" href="/frontend/html/Workout/logWorkout/option.html"
+                aria-label="Back to workout selection">&#8592;</a>
+            <div class="brand">RaFitX</div>
+        </div>
+        <div class="timer" id="workoutTimer">0:00</div>
+    </header>
+
+    <main class="page">
+        <div class="page-intro">
+            <p class="eyebrow">Workout tracker</p>
+            <h1 id="focusHeading">Log Workout</h1>
+            <p id="focusSubtitle">Choose a focus and add your completed sets.</p>
+        </div>
+
+        <div id="formMessage" class="message" role="status" aria-live="polite" hidden></div>
+
+        <form id="workoutForm" novalidate>
+            <section class="panel">
+                <div class="field-grid">
+                    <label class="field">
+                        <span>Workout title</span>
+                        <input id="workoutTitle" name="title" type="text" maxlength="100"
+                            placeholder="e.g. Push Day" autocomplete="off" required>
+                    </label>
+
+                    <label class="field">
+                        <span>Focus</span>
+                        <select id="workoutFocus" name="focus">
+                            <option value="push">Push</option>
+                            <option value="pull">Pull</option>
+                            <option value="legs">Legs</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span>Notes <small>optional</small></span>
+                    <textarea id="workoutNotes" name="notes" rows="3" maxlength="2000"
+                        placeholder="Warm-up, how you felt, or anything to remember..."></textarea>
+                </label>
+            </section>
+
+            <div class="section-head">
+                <div>
+                    <h2>Exercises</h2>
+                    <p>Only include sets you completed.</p>
+                </div>
+                <button type="button" id="addExerciseBtn" class="secondary-btn">+ Add exercise</button>
+            </div>
+
+            <div id="exerciseList" class="exercise-list"></div>
+
+            <datalist id="exerciseSuggestions"></datalist>
+
+            <div class="form-actions">
+                <a class="secondary-btn" href="/frontend/html/Workout/workoutPage.html">Cancel</a>
+                <button type="submit" id="saveWorkoutBtn" class="primary-btn">Save Workout</button>
+            </div>
+        </form>
+    </main>
+
+    <template id="exerciseTemplate">
+        <article class="exercise-card">
+            <div class="exercise-head">
+                <label class="field exercise-name-field">
+                    <span>Exercise</span>
+                    <input class="exercise-name" type="text" list="exerciseSuggestions" maxlength="100"
+                        placeholder="e.g. Bench Press" autocomplete="off">
+                </label>
+                <button type="button" class="remove-exercise-btn icon-btn" title="Remove exercise"
+                    aria-label="Remove exercise">&#10005;</button>
+            </div>
+
+            <div class="set-table-wrap">
+                <table class="set-table">
+                    <thead>
+                        <tr>
+                            <th>Set</th>
+                            <th>Warm-up</th>
+                            <th>Weight (kg)</th>
+                            <th>Reps</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody class="set-body"></tbody>
+                </table>
+            </div>
+
+            <button type="button" class="add-set-btn">+ Add set</button>
+        </article>
+    </template>
+
+    <template id="setTemplate">
+        <tr class="set-row">
+            <td><span class="set-number">1</span></td>
+            <td>
+                <label class="warmup-check">
+                    <input class="set-warmup" type="checkbox">
+                    <span>W</span>
+                </label>
+            </td>
+            <td>
+                <input class="set-weight" type="number" min="0" max="1000" step="0.5" inputmode="decimal"
+                    placeholder="0">
+            </td>
+            <td>
+                <input class="set-reps" type="number" min="1" max="1000" step="1" inputmode="numeric"
+                    placeholder="10">
+            </td>
+            <td>
+                <button type="button" class="remove-set-btn icon-btn" title="Remove set"
+                    aria-label="Remove set">&#10005;</button>
+            </td>
+        </tr>
+    </template>
+
+    <script src="/frontend/js/workoutForm.js"></script>
+</body>
+
+</html>

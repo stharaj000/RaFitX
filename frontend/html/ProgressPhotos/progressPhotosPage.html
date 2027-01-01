@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaFitX - Progress Photos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/frontend/css/progressPhotosPage.css">
+    <link rel="stylesheet" href="/frontend/css/dark-theme.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <a class="logo" href="/frontend/html/dashboard.html">
+                <img src="/frontend/img/RaFitX_Logo.png" alt="RaFitX" width="46" height="46">
+                <div class="logo-text">RaFitX</div>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="/frontend/html/dashboard.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                        <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                        <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="/frontend/html/Workout/workoutPage.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 7v10" />
+                        <path d="M18 7v10" />
+                        <path d="M3 9v6" />
+                        <path d="M21 9v6" />
+                        <path d="M6 12h12" />
+                    </svg>
+                    Workouts
+                </a>
+                <a href="/frontend/html/Weight/weightPage.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="5" r="3" />
+                        <path
+                            d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.5 8Z" />
+                    </svg>
+                    Weight
+                </a>
+                <a href="/frontend/html/ProgressPhotos/progressPhotosPage.html" class="active" aria-current="page">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 22H4a2 2 0 0 1-2-2V6" />
+                        <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" />
+                        <circle cx="12" cy="8" r="2" />
+                        <rect width="16" height="16" x="6" y="2" rx="2" />
+                    </svg>
+                    Progress Photos
+                </a>
+            </nav>
+
+        </aside>
+
+        <main class="main">
+
+            <div class="header-row">
+                <div>
+                    <div class="page-title">Progress Photos</div>
+                    <div class="page-sub">Capture your fitness journey and compare your progress over time.</div>
+                </div>
+                <button type="button" id="refreshPhotosBtn" class="ghost-btn">Refresh</button>
+            </div>
+
+            <div id="photoMessage" class="photo-message" role="status" aria-live="polite" hidden></div>
+
+            <!-- Overview -->
+            <section class="overview-grid" aria-label="Progress photo overview">
+                <div class="panel photo-stat">
+                    <div class="photo-stat-label">Total Photos</div>
+                    <div class="photo-stat-value" id="totalPhotosValue">0</div>
+                    <div class="photo-stat-sub" id="totalPhotosSub">No photos uploaded yet</div>
+                </div>
+                <div class="panel photo-stat">
+                    <div class="photo-stat-label">Most Recent Upload</div>
+                    <div class="photo-stat-value photo-stat-date" id="latestUploadValue">&mdash;</div>
+                    <div class="photo-stat-sub" id="latestUploadSub">Upload your first photo</div>
+                </div>
+            </section>
+
+            <!-- Upload -->
+            <section class="panel upload-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Upload Progress Photo</h2>
+                        <p>JPG, PNG or WebP. Maximum file size 5 MB.</p>
+                    </div>
+                </div>
+
+                <div class="upload-choose-row">
+                    <input id="photoInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        hidden>
+                    <button type="button" id="choosePhotoBtn" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 5v14" />
+                            <path d="M5 12h14" />
+                        </svg>
+                        Choose Photo
+                    </button>
+                    <span class="upload-hint">Select an image from your device to preview it before uploading.</span>
+                </div>
+
+                <div id="uploadPreview" class="upload-preview" hidden>
+                    <div class="upload-preview-image-wrap">
+                        <img id="previewImage" alt="Selected photo preview">
+                    </div>
+                    <div class="upload-preview-info">
+                        <div id="previewName" class="upload-file-name"></div>
+                        <div id="previewMeta" class="upload-file-meta"></div>
+
+                        <div class="upload-preview-actions">
+                            <button type="button" id="uploadPhotoBtn" class="btn-primary">Upload Photo</button>
+                            <button type="button" id="cancelUploadBtn" class="ghost-btn">Cancel</button>
+                        </div>
+
+                        <div id="uploadProgress" class="upload-progress" hidden>
+                            <div class="upload-progress-track">
+                                <div class="upload-progress-bar"></div>
+                            </div>
+                            <span id="uploadProgressText">Uploading photo...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compare -->
+            <section class="panel compare-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Compare Photos</h2>
+                        <p>Pick two photos to view your progress side by side.</p>
+                    </div>
+                </div>
+
+                <div id="compareUnavailable" class="photo-state" hidden>
+                    Upload at least two photos to compare your progress.
+                </div>
+
+                <div id="compareContent" hidden>
+                    <div class="compare-selects">
+                        <div class="form-field">
+                            <label id="compareFirstLabel" for="compareFirstTrigger">First photo</label>
+                            <div class="photo-select" id="compareFirstDropdown">
+                                <button type="button" id="compareFirstTrigger" class="photo-select-trigger"
+                                    aria-haspopup="listbox" aria-expanded="false" aria-controls="compareFirstMenu"
+                                    aria-labelledby="compareFirstLabel compareFirstTriggerName">
+                                    <span class="photo-select-current">
+                                        <img id="compareFirstThumb" class="photo-select-thumb" alt="">
+                                        <span class="photo-select-current-text">
+                                            <span id="compareFirstTriggerName" class="photo-select-name"></span>
+                                            <span id="compareFirstTriggerDate" class="photo-select-date"></span>
+                                        </span>
+                                    </span>
+                                    <svg class="photo-select-chevron" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </button>
+                                <div id="compareFirstMenu" class="photo-select-menu" role="listbox"
+                                    aria-labelledby="compareFirstLabel" hidden></div>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label id="compareSecondLabel" for="compareSecondTrigger">Second photo</label>
+                            <div class="photo-select" id="compareSecondDropdown">
+                                <button type="button" id="compareSecondTrigger" class="photo-select-trigger"
+                                    aria-haspopup="listbox" aria-expanded="false" aria-controls="compareSecondMenu"
+                                    aria-labelledby="compareSecondLabel compareSecondTriggerName">
+                                    <span class="photo-select-current">
+                                        <img id="compareSecondThumb" class="photo-select-thumb" alt="">
+                                        <span class="photo-select-current-text">
+                                            <span id="compareSecondTriggerName" class="photo-select-name"></span>
+                                            <span id="compareSecondTriggerDate" class="photo-select-date"></span>
+                                        </span>
+                                    </span>
+                                    <svg class="photo-select-chevron" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </button>
+                                <div id="compareSecondMenu" class="photo-select-menu" role="listbox"
+                                    aria-labelledby="compareSecondLabel" hidden></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="compare-grid">
+                        <figure class="compare-card">
+                            <div class="compare-image-wrap">
+                                <img id="compareFirstImage" alt="">
+                            </div>
+                            <figcaption>
+                                <span id="compareFirstDate" class="compare-date"></span>
+                                <span id="compareFirstMeta" class="compare-meta"></span>
+                            </figcaption>
+                        </figure>
+                        <figure class="compare-card">
+                            <div class="compare-image-wrap">
+                                <img id="compareSecondImage" alt="">
+                            </div>
+                            <figcaption>
+                                <span id="compareSecondDate" class="compare-date"></span>
+                                <span id="compareSecondMeta" class="compare-meta"></span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery -->
+            <section class="panel gallery-panel">
+                <div class="gallery-panel-head">
+                    <div>
+                        <h2>Photo Gallery</h2>
+                        <p id="galleryCount">Loading photos...</p>
+                    </div>
+                </div>
+
+                <div id="galleryLoading" class="photo-state">Loading photos...</div>
+
+                <div id="galleryError" class="photo-state error-state" hidden>
+                    <p id="galleryErrorText">Could not load photos.</p>
+                    <button type="button" id="retryPhotosBtn" class="ghost-btn">Try again</button>
+                </div>
+
+                <div id="galleryEmpty" class="photo-state empty-state" hidden>
+                    <h3>No progress photos yet</h3>
+                    <p>Upload your first progress photo above to start tracking your visual progress.</p>
+                    <button type="button" id="emptyChooseBtn" class="btn-primary">Choose a Photo</button>
+                </div>
+
+                <div id="galleryGroups" class="gallery-groups"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Photo lightbox -->
+    <div id="photoModal" class="photo-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="photo-modal-backdrop" data-close-modal></div>
+        <div class="photo-modal-content">
+            <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close photo view">&times;</button>
+            <div class="photo-modal-image-wrap">
+                <img id="modalImage" src="" alt="">
+            </div>
+            <div class="photo-modal-info">
+                <h3 id="modalTitle">Progress Photo</h3>
+                <p id="modalMeta"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/frontend/js/progressPhotos.js"></script>
+
+</body>
+
+</html>

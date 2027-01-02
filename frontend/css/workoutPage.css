@@ -811,7 +811,8 @@ body {
     }
 
     .sidebar-footer {
-        display: none;
+        margin-top: 12px;
+        padding-top: 12px;
     }
 
     .main {

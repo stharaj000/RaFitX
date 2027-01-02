@@ -101,7 +101,7 @@ in one place.
 - Total Workouts must be the user's real all-time workout count, not `workouts.length` from a capped response.
 - Current Weight must come from the latest weight entry. If no entry exists, show an empty state or the onboarding weight clearly labeled as the starting/profile weight. Weight deltas must compare real entries, or compare the latest entry with onboarding `currentWeight` only when labeled as starting weight.
 - The streak/consistency card must use calculated data. Remove hard-coded values such as `42`, `79.4 kg`, `5 days`, `88%`, `+12%` and `-1.1 kg`.
-- The Weight Progress chart must use real weight entries sorted chronologically. The 3M/6M/1Y tabs must filter real data and show an empty state when there are not enough entries. Do not add a chart library; follow the Weight page's inline SVG approach.
+- The Weight Progress chart must use real weight entries sorted chronologically and always show the last 1 year (12 months). It must show an empty state when there are no entries in that period. Do not add a chart library; follow the Weight page's inline SVG approach.
 - Recent Activities must merge real workouts and weight entries, sort them by effective date descending, and show a small number such as 5-8 items. Remove fake runs, fake durations and static activity names.
 - The greeting may use `profile.name`; use a neutral greeting when the profile is unavailable. The Log Workout button should go to the existing workout option/form flow, and Upload Photo should navigate to the Progress Photos page.
 

@@ -9,11 +9,8 @@
         other: "Other"
     };
 
-    const CHART_RANGES = {
-        "3M": 3,
-        "6M": 6,
-        "1Y": 12
-    };
+    // The dashboard weight chart always shows the last 12 months.
+    const CHART_MONTHS = 12;
 
     // Inline SVG icons (Lucide-style strokes).
     const ACTIVITY_ICONS = {
@@ -256,8 +253,7 @@
 
     const state = {
         summary: null,
-        month: currentMonthState(),
-        chartRange: "3M"
+        month: currentMonthState()
     };
 
     // DOM references
@@ -289,7 +285,6 @@
     const refreshDashboardBtn = document.getElementById("refreshDashboardBtn");
     const prevMonthBtn = document.getElementById("prevMonthBtn");
     const nextMonthBtn = document.getElementById("nextMonthBtn");
-    const chartTabs = document.querySelectorAll("#chartTabs button");
 
     // ---------- Rendering: greeting and stat cards ----------
 
@@ -352,10 +347,9 @@
 
     // ---------- Weight progress chart ----------
 
-    function getEntriesForRange(range) {
-        const months = CHART_RANGES[range];
+    function getEntriesForLastYear() {
         const cutoff = new Date();
-        cutoff.setMonth(cutoff.getMonth() - (months - 1));
+        cutoff.setMonth(cutoff.getMonth() - (CHART_MONTHS - 1));
 
         return state.summary.weights
             .slice()
@@ -541,18 +535,18 @@
     }
 
     function renderChart() {
-        const entries = getEntriesForRange(state.chartRange);
+        const entries = getEntriesForLastYear();
 
         if (!entries || entries.length === 0) {
             chartEmpty.hidden = false;
             chartWrap.hidden = true;
-            chartSummary.textContent = "No weight entries in this period.";
+            chartSummary.textContent = "No weight entries in the last year.";
             return;
         }
 
         chartEmpty.hidden = true;
         chartWrap.hidden = false;
-        chartSummary.textContent = entries.length + (entries.length === 1 ? " entry" : " entries") + " in this period";
+        chartSummary.textContent = entries.length + (entries.length === 1 ? " entry" : " entries") + " in the last year";
         drawWeightChart(entries);
     }
 
@@ -654,15 +648,6 @@
         }
 
         shiftMonth(1);
-    });
-
-    Array.from(chartTabs).forEach((button) => {
-        button.addEventListener("click", () => {
-            Array.from(chartTabs).forEach((other) => other.classList.remove("active"));
-            button.classList.add("active");
-            state.chartRange = button.getAttribute("data-range");
-            renderChart();
-        });
     });
 
     // ---------- Recent activities ----------

@@ -36,13 +36,6 @@
             font-weight: 700;
         }
 
-        .back {
-            width: 22px;
-            height: 22px;
-            cursor: pointer;
-            color: var(--emerald);
-        }
-
         .help {
             width: 26px;
             height: 26px;
